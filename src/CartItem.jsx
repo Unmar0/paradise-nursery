@@ -1,9 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import {
-  increaseQuantity,
-  decreaseQuantity,
-  removeItem,
-} from "./CartSlice";
+import { updateQuantity, removeItem } from "./CartSlice";
 
 function CartItem({ setPage }) {
   const dispatch = useDispatch();
@@ -60,15 +56,15 @@ function CartItem({ setPage }) {
                   <p>Total Cost: ${item.price * item.quantity}</p>
 
                   <div className="quantity-controls">
-                    <button onClick={() => dispatch(decreaseQuantity(item.id))}>
-                      -
-                    </button>
+                    <button onClick={() => dispatch(updateQuantity({ id: item.id, change: -1 }))}>
+  -
+</button>
 
                     <span>{item.quantity}</span>
 
-                    <button onClick={() => dispatch(increaseQuantity(item.id))}>
-                      +
-                    </button>
+                   <button onClick={() => dispatch(updateQuantity({ id: item.id, change: 1 }))}>
+  +
+</button>
 
                     <button
                       className="delete-btn"
